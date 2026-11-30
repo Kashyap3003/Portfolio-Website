@@ -31,7 +31,11 @@ const About = () => (
       <div className="panel flex flex-col gap-4 p-5">
         <img
           src={personal.avatar}
-          alt={personal.name}
+          alt={`Portrait of ${personal.name}, ${personal.role}`}
+          width="64"
+          height="64"
+          loading="lazy"
+          decoding="async"
           className="h-16 w-16 rounded-xl object-cover"
         />
         <div>

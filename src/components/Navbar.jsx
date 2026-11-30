@@ -13,7 +13,7 @@ const NAV_LINKS = [
 ];
 
 const Navbar = () => {
-  const { isDark, toggleTheme } = useTheme();
+  const { toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [active, setActive] = useState('');
@@ -42,7 +42,8 @@ const Navbar = () => {
     return () => observers.forEach((o) => o?.disconnect());
   }, []);
 
-  const go = (href) => {
+  const go = (e, href) => {
+    e.preventDefault();
     setMobileOpen(false);
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -59,33 +60,37 @@ const Navbar = () => {
       }}
     >
       <nav className="container-page flex h-16 items-center justify-between">
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        <a
+          href="/"
+          onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
           className="text-base font-medium text-ink"
-          aria-label="Back to top"
+          aria-label="Kashyap Ajudiya, back to top"
         >
           Kashyap Ajudiya
-        </button>
+        </a>
 
         <ul className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map(({ label, href }) => (
             <li key={href}>
-              <button
-                onClick={() => go(href)}
+              <a
+                href={href}
+                onClick={(e) => go(e, href)}
                 aria-current={active === href ? 'true' : undefined}
-                className={`h-8 rounded-lg px-3 text-sm transition-colors duration-150 ${
+                className={`inline-flex h-8 items-center rounded-lg px-3 text-sm transition-colors duration-150 ${
                   active === href ? 'bg-raised text-ink' : 'text-soft hover:text-ink'
                 }`}
               >
                 {label}
-              </button>
+              </a>
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-1">
           <button onClick={toggleTheme} aria-label="Toggle theme" className="icon-btn">
-            {isDark ? <LuSun size={16} /> : <LuMoon size={16} />}
+            {/* Both icons render; CSS shows the right one, so prerendered HTML matches every visitor */}
+            <LuSun size={16} className="hidden dark:block" />
+            <LuMoon size={16} className="block dark:hidden" />
           </button>
           <button
             onClick={() => setMobileOpen((p) => !p)}
@@ -109,14 +114,15 @@ const Navbar = () => {
           >
             {NAV_LINKS.map(({ label, href }) => (
               <li key={href}>
-                <button
-                  onClick={() => go(href)}
-                  className={`h-10 w-full rounded-lg px-3 text-left text-sm transition-colors duration-150 ${
+                <a
+                  href={href}
+                  onClick={(e) => go(e, href)}
+                  className={`flex h-10 w-full items-center rounded-lg px-3 text-left text-sm transition-colors duration-150 ${
                     active === href ? 'bg-raised text-ink' : 'text-soft hover:text-ink'
                   }`}
                 >
                   {label}
-                </button>
+                </a>
               </li>
             ))}
           </motion.ul>

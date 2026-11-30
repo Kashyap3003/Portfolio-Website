@@ -2,22 +2,22 @@ import { createContext, useContext, useState, useEffect } from 'react';
 
 const ThemeContext = createContext();
 
+// The inline script in index.html sets the `dark` class before first paint
+// (saved choice, else OS preference). Read it back here so the state matches
+// the page; during prerendering there is no document, so default to dark.
+const initialIsDark = () =>
+  typeof document === 'undefined' ? true : document.documentElement.classList.contains('dark');
+
 export const ThemeProvider = ({ children }) => {
-  const [isDark, setIsDark] = useState(() => {
-    const saved = localStorage.getItem('portfolio-theme');
-    if (saved) return saved === 'dark';
-    // Default to dark; fallback to OS preference
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
+  const [isDark, setIsDark] = useState(initialIsDark);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
+    document.documentElement.classList.toggle('dark', isDark);
+    try {
+      localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+    } catch {
+      // storage unavailable (private mode): theme still works for this visit
     }
-    localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
   }, [isDark]);
 
   return (
