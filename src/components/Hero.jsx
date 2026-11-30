@@ -25,7 +25,7 @@ const Hero = () => {
           <div>
             <motion.p variants={rise} className="flex items-center gap-2 text-sm text-soft">
               <span className="now-dot" />
-              Open to opportunities
+              Open to conversations
             </motion.p>
 
             <motion.h1

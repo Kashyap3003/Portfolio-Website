@@ -17,6 +17,7 @@ const ProjectCard = ({ project }) => {
         <div>
           <h3 className="display text-[28px] leading-tight text-ink">{project.title}</h3>
           <p className="mt-1 text-[15px] text-soft">{project.subtitle}</p>
+          {project.context && <p className="mt-2 text-[13px] text-muted">{project.context}</p>}
         </div>
 
         {project.figure && (
@@ -44,7 +45,7 @@ const ProjectCard = ({ project }) => {
           ) : (
             <span className="inline-flex items-center gap-2 text-sm text-muted">
               <LuLock size={16} />
-              Source private
+              Company code, not public
             </span>
           )}
           {project.demo && (

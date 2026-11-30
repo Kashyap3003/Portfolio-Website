@@ -26,7 +26,9 @@ const Experience = () => (
                 {job.location} · {job.type}
               </p>
 
-              <ul className="mt-4 flex flex-col gap-2">
+              {job.summary && <p className="mt-4 text-[15px] leading-6 text-ink">{job.summary}</p>}
+
+              <ul className="mt-3 flex flex-col gap-2">
                 {job.bullets.map((bullet) => (
                   <li key={bullet} className="grid grid-cols-[16px_1fr] text-[15px] leading-6 text-soft">
                     <span aria-hidden className="text-muted">–</span>
@@ -34,6 +36,10 @@ const Experience = () => (
                   </li>
                 ))}
               </ul>
+
+              {job.tech && (
+                <p className="mt-4 font-mono text-xs leading-5 text-muted">{job.tech.join('  ·  ')}</p>
+              )}
             </div>
           </li>
         );
