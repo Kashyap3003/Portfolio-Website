@@ -1,5 +1,5 @@
 import { LuMapPin, LuDownload } from 'react-icons/lu';
-import { aboutText, personal } from '../data/resumeData';
+import { aboutParagraphs, personal } from '../data/resumeData';
 import Section from './SectionTitle';
 
 const EXPERTISE = [
@@ -26,9 +26,15 @@ const EXPERTISE = [
 const About = () => (
   <Section id="about" title="About">
     <div className="grid gap-8 md:grid-cols-[1fr_240px] md:gap-12">
-      <p className="text-lg leading-8 text-ink">{aboutText}</p>
+      <div className="flex flex-col gap-4">
+        {aboutParagraphs.map((text, i) => (
+          <p key={i} className={i === 0 ? 'text-lg leading-8 text-ink' : 'text-[15px] leading-7 text-soft'}>
+            {text}
+          </p>
+        ))}
+      </div>
 
-      <div className="panel flex flex-col gap-4 p-5">
+      <div className="panel flex flex-col gap-4 self-start p-5">
         <img
           src={personal.avatar}
           alt={`Portrait of ${personal.name}, ${personal.role}`}

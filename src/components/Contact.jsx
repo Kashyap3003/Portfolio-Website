@@ -34,7 +34,7 @@ const Contact = () => (
 
         <p className="flex items-center gap-2 text-sm text-soft">
           <span className="now-dot" />
-          Open to full-time roles, I reply within 24 hours
+          Happy to talk about engineering roles, I reply within 24 hours
         </p>
       </div>
 

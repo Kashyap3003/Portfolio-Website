@@ -13,10 +13,12 @@ export const personal = {
 };
 
 // ─── About ────────────────────────────────────────────────────────────────────
-export const aboutText =
-  'Software Engineer specializing in .NET Full Stack Development, building scalable web applications using ' +
-  '.NET Core, ASP.NET Core, Angular, REST APIs, and Azure. Experienced in developing workflow-driven and ' +
-  'event-based systems with a focus on reliable, maintainable software solutions.';
+// First person, specific. Paragraphs render in order.
+export const aboutParagraphs = [
+  "I'm a software engineer in Ahmedabad who enjoys the part of business software most people never see: the workflows, queues and integrations that decide whether a system holds up in production.",
+  'At Outamation I build a legal case management platform for a U.S. mortgage technology company, from the form engine that adapts to each case to the data isolation behind 20+ tenants. Before that, at NSR Information Systems, I built event-driven healthcare integrations on Azure that keep 15+ practice management systems in sync.',
+  "I work across Angular and .NET Core, and I'm most at home on the backend: clear APIs, reliable message flows and code the next engineer can change without fear.",
+];
 
 export const stats = [
   { value: '20+', label: 'Isolated tenants on one platform' },
@@ -26,30 +28,31 @@ export const stats = [
 ];
 
 // ─── Skills ───────────────────────────────────────────────────────────────────
+// Strongest first. Engineering skills only; project-management apps left out.
 export const skillGroups = [
   {
-    category: 'Frontend',
-    items: ['Angular', 'JavaScript', 'HTML', 'CSS', 'REST API integration'],
-  },
-  {
     category: 'Backend',
-    items: ['.NET Core', 'ASP.NET Core', 'ASP.NET MVC', 'C#', 'REST APIs', 'Entity Framework Core'],
+    items: ['C#', '.NET Core', 'ASP.NET Core', 'ASP.NET MVC', 'Entity Framework Core', 'REST APIs'],
   },
   {
-    category: 'Architecture',
-    items: ['Full stack development', 'Workflow management', 'Event-driven architecture', 'SOLID principles', 'OOP'],
+    category: 'Frontend',
+    items: ['Angular', 'JavaScript', 'HTML', 'CSS'],
   },
   {
-    category: 'Cloud and infra',
-    items: ['Microsoft Azure', 'Azure Service Bus', 'Azure Functions', 'GCP (Basic)', 'Docker'],
+    category: 'Cloud and DevOps',
+    items: ['Microsoft Azure', 'Azure Service Bus', 'Azure Functions', 'Docker', 'GCP (basic)'],
   },
   {
     category: 'Databases',
     items: ['SQL Server', 'MySQL', 'PostgreSQL', 'MongoDB', 'SQLite'],
   },
   {
-    category: 'Tools',
-    items: ['Git', 'GitLab', 'SonarQube', 'ClickUp', 'ClaudeAI', 'Cursor IDE', 'Datadog'],
+    category: 'Architecture',
+    items: ['Event-driven architecture', 'Multi-tenant architecture', 'Workflow systems', 'SOLID principles', 'OOP'],
+  },
+  {
+    category: 'Quality and tooling',
+    items: ['xUnit', 'NSubstitute', 'SonarQube', 'Datadog', 'Git', 'GitLab', 'AI-assisted development'],
   },
 ];
 
@@ -58,6 +61,7 @@ export const projects = [
   {
     title: 'OpenDental Report Utility',
     subtitle: 'Healthcare data ETL pipeline',
+    context: 'Work project at NSR Information Systems',
     problem:
       'Healthcare providers needed a reliable, automated way to extract incremental data from 40+ Open Dental locations and deliver it to a central cloud platform — without data loss, duplication, or manual intervention.',
     solution:
@@ -85,6 +89,7 @@ export const projects = [
 ];
 
 // ─── Experience ───────────────────────────────────────────────────────────────
+// One-line summary, then at most three outcome-first highlights per role.
 export const experience = [
   {
     title: 'Software Engineer',
@@ -92,14 +97,14 @@ export const experience = [
     location: 'Ahmedabad, Gujarat',
     period: 'May 2026 – Present',
     type: 'Full-time',
+    summary:
+      'Building a full-stack legal case management system for VIA, a U.S.-based mortgage technology company.',
     bullets: [
-      'Developed a full-stack Legal Case Management System for VIA, a U.S.-based mortgage technology company, using .NET Core, Angular, SQL Server, and Docker.',
-      'Built a schema-driven dynamic form engine that dynamically adapts UI components and form behavior based on workflow state, enabling configurable case-management processes.',
-      'Implemented a multi-tenant architecture supporting 20+ isolated tenants, enabling tenant-specific configuration and secure data separation.',
-      'Developed a rule-based work queue for automated case assignment and workflow-driven task management, improving operational efficiency.',
-      'Implemented workflow version propagation, reducing manual effort required to apply legal workflow updates by 40%.',
-      'Developed end-to-end features across Angular and .NET Core, building REST APIs, integrating dynamic frontend components, and implementing workflow activities and execution logic.',
+      "Built a schema-driven form engine that adapts UI components and form behavior to each case's workflow state",
+      'Designed the multi-tenant architecture behind 20+ isolated tenants, each with its own configuration and secure data separation',
+      'Cut manual effort on legal workflow updates by 40% with workflow version propagation, and automated case assignment with a rule-based work queue',
     ],
+    tech: ['.NET Core', 'Angular', 'SQL Server', 'Docker'],
   },
   {
     title: 'Software Engineer',
@@ -107,14 +112,14 @@ export const experience = [
     location: 'Remote, India',
     period: 'Aug 2025 – May 2026',
     type: 'Full-time',
+    summary:
+      'Built event-driven healthcare integrations that keep 15+ practice management systems in sync.',
     bullets: [
-      'Engineered event-driven healthcare integration systems that process 500+ events/day, enabling real-time data synchronization across 15+ Practice Management Systems.',
-      'Built scalable REST APIs in .NET Core; integrated Azure Service Bus and Azure Functions for reliable distributed cloud event processing.',
-      'Implemented asynchronous writeback workflows and a config-driven ETL pipeline, reducing manual data-processing overhead significantly.',
-      'Improved codebase quality with SonarQube — resolved code smells, reduced cyclomatic complexity, and addressed security hotspots.',
-      'Achieved higher test coverage by writing unit tests with xUnit and NSubstitute, increasing system reliability.',
-      'Used Cursor IDE for AI-assisted development, accelerating debugging velocity and feature delivery cycles.',
+      'Processed 500+ events a day in real time with .NET Core REST APIs, Azure Service Bus and Azure Functions',
+      'Built asynchronous writeback workflows and a config-driven ETL pipeline for incremental data processing',
+      'Raised code quality and test coverage with SonarQube fixes and unit tests in xUnit and NSubstitute',
     ],
+    tech: ['.NET Core', 'Azure Service Bus', 'Azure Functions', 'xUnit', 'SonarQube'],
   },
   {
     title: 'Software Engineer Intern',
@@ -122,10 +127,12 @@ export const experience = [
     location: 'Remote, India',
     period: 'Jan 2025 – Aug 2025',
     type: 'Internship',
+    summary: 'Joined the healthcare integration platform team, then moved to a full-time role.',
     bullets: [
-      'Migrated a legacy monolithic system to an event-driven architecture using Azure Service Bus and Azure Functions — improving processing reliability and reducing system downtime.',
-      'Developed and debugged backend integration modules in a cloud-based healthcare platform supporting data exchange across multiple Practice Management Systems.',
+      'Migrated a legacy monolith to an event-driven architecture on Azure Service Bus and Azure Functions, improving reliability and reducing downtime',
+      'Built and debugged backend integration modules for data exchange across practice management systems',
     ],
+    tech: ['.NET', 'Azure Service Bus', 'Azure Functions'],
   },
 ];
 
@@ -149,7 +156,7 @@ export const achievements = [
   {
     icon: 'trophy',
     title: 'AceHack 3.0, top 30',
-    detail: 'Ranked top 30 out of 400+ teams',
+    detail: 'Top 30 of 400 teams · 4 hackathons',
   },
   {
     icon: 'code',
