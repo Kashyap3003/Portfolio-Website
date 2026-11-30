@@ -5,8 +5,8 @@ export const personal = {
   tagline: 'Building scalable .NET full-stack applications with Angular, REST APIs, and Azure',
   email: 'kashyapajudiya11@gmail.com',
   phone: '+91 7383567059',
-  github: 'https://github.com/Kashyap3003',       // update with real URL
-  linkedin: 'https://www.linkedin.com/in/kashyapajudiya/', // update with real URL
+  github: 'https://github.com/Kashyap3003',
+  linkedin: 'https://www.linkedin.com/in/kashyapajudiya/',
   location: 'Ahmedabad, Gujarat',
   resumeFile: '/Kashyap_CV.pdf',
   avatar: '/avatar.jpg',
@@ -19,54 +19,36 @@ export const aboutText =
   'event-based systems with a focus on reliable, maintainable software solutions.';
 
 export const stats = [
-  { value: '20+', label: 'Isolated Tenants' },
-  { value: '40%', label: 'Workflow Effort Reduced' },
-  { value: '500+', label: 'Events / Day Processed' },
-  { value: '350+', label: 'DSA Problems Solved' },
+  { value: '20+', label: 'Isolated tenants on one platform' },
+  { value: '40%', label: 'Less manual effort on workflow updates' },
+  { value: '500+', label: 'Healthcare events processed a day' },
+  { value: '350+', label: 'DSA problems solved' },
 ];
 
 // ─── Skills ───────────────────────────────────────────────────────────────────
 export const skillGroups = [
   {
     category: 'Frontend',
-    colorClass: 'text-violet-600 dark:text-violet-400',
-    bgClass: 'bg-violet-50 dark:bg-violet-500/10',
-    borderClass: 'border-violet-200 dark:border-violet-500/20',
-    items: ['Angular', 'JavaScript', 'HTML', 'CSS', 'REST API Integration'],
+    items: ['Angular', 'JavaScript', 'HTML', 'CSS', 'REST API integration'],
   },
   {
     category: 'Backend',
-    colorClass: 'text-blue-600 dark:text-blue-400',
-    bgClass: 'bg-blue-50 dark:bg-blue-500/10',
-    borderClass: 'border-blue-200 dark:border-blue-500/20',
     items: ['.NET Core', 'ASP.NET Core', 'ASP.NET MVC', 'C#', 'REST APIs', 'Entity Framework Core'],
   },
   {
     category: 'Architecture',
-    colorClass: 'text-rose-600 dark:text-rose-400',
-    bgClass: 'bg-rose-50 dark:bg-rose-500/10',
-    borderClass: 'border-rose-200 dark:border-rose-500/20',
-    items: ['Full Stack Development', 'Workflow Management', 'Event-Driven Architecture', 'SOLID Principles', 'OOP'],
+    items: ['Full stack development', 'Workflow management', 'Event-driven architecture', 'SOLID principles', 'OOP'],
   },
   {
-    category: 'Cloud & Infra',
-    colorClass: 'text-sky-600 dark:text-sky-400',
-    bgClass: 'bg-sky-50 dark:bg-sky-500/10',
-    borderClass: 'border-sky-200 dark:border-sky-500/20',
+    category: 'Cloud and infra',
     items: ['Microsoft Azure', 'Azure Service Bus', 'Azure Functions', 'GCP (Basic)', 'Docker'],
   },
   {
     category: 'Databases',
-    colorClass: 'text-emerald-600 dark:text-emerald-400',
-    bgClass: 'bg-emerald-50 dark:bg-emerald-500/10',
-    borderClass: 'border-emerald-200 dark:border-emerald-500/20',
     items: ['SQL Server', 'MySQL', 'PostgreSQL', 'MongoDB', 'SQLite'],
   },
   {
     category: 'Tools',
-    colorClass: 'text-orange-600 dark:text-orange-400',
-    bgClass: 'bg-orange-50 dark:bg-orange-500/10',
-    borderClass: 'border-orange-200 dark:border-orange-500/20',
     items: ['Git', 'GitLab', 'SonarQube', 'ClickUp', 'ClaudeAI', 'Cursor IDE', 'Datadog'],
   },
 ];
@@ -75,7 +57,7 @@ export const skillGroups = [
 export const projects = [
   {
     title: 'OpenDental Report Utility',
-    subtitle: 'Healthcare Data ETL Pipeline',
+    subtitle: 'Healthcare data ETL pipeline',
     problem:
       'Healthcare providers needed a reliable, automated way to extract incremental data from 40+ Open Dental locations and deliver it to a central cloud platform — without data loss, duplication, or manual intervention.',
     solution:
@@ -85,21 +67,20 @@ export const projects = [
     tech: ['.NET Core', 'MySQL', 'SQLite', 'Avro', 'GCP', 'Datadog', 'JWT', 'ETL'],
     github: '#',
     demo: null,
-    featured: true,
+    figure: { value: '42+', label: 'Open Dental locations in production' },
   },
   {
     title: 'Answerly',
-    subtitle: 'Community Q&A Platform',
+    subtitle: 'Community Q&A platform',
     problem:
       'Developers and learners lacked a dedicated, interactive space for technical Q&A with quality content management, rich user profiles, and community engagement features.',
     solution:
       'Built a full-stack MERN platform featuring JWT authentication, CRUD operations for questions, answers, and blogs via RESTful APIs, plus interactive features like likes, nested comments, and user profiles.',
     impact:
-      'A fully functional community platform demonstrating full-stack capability — clean REST API design, auth flows, and a reactive frontend that keeps users engaged.',
+      'A working community platform with REST APIs, JWT auth flows and a React frontend covering questions, answers, blogs and user profiles.',
     tech: ['MongoDB', 'Express.js', 'React', 'Node.js', 'REST APIs', 'JWT'],
     github: 'https://github.com/Kashyap3003/Answerly-A_Question_Answer_Forum',
     demo: null,
-    featured: true,
   },
 ];
 
@@ -160,19 +141,19 @@ export const education = {
 // ─── Achievements ─────────────────────────────────────────────────────────────
 export const achievements = [
   {
-    icon: '🏆',
+    icon: 'award',
     title: 'Microsoft Certified: Azure Fundamentals',
-    detail: 'AZ-900 – April 2025',
+    detail: 'AZ-900 · April 2025',
     link: 'https://learn.microsoft.com/api/credentials/share/en-us/KashyapAjudiya-5660/C4420F306DF85161?sharingId=CC9713057CE18951',
   },
   {
-    icon: '🥇',
-    title: 'AceHack 3.0 — Top 30',
+    icon: 'trophy',
+    title: 'AceHack 3.0, top 30',
     detail: 'Ranked top 30 out of 400+ teams',
   },
   {
-    icon: '💡',
-    title: '350+ DSA Problems Solved',
+    icon: 'code',
+    title: '350+ DSA problems solved',
     detail: 'LeetCode · CodeChef · HackerRank',
   },
 ];
