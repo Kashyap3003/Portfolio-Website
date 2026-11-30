@@ -4,29 +4,59 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- SEO -->
-    <meta name="description" content="Kashyap Ajudiya — Software Engineer specializing in .NET Full Stack Development, Angular, REST APIs, and Azure cloud systems. Currently at Outamation Technologies." />
-    <meta name="keywords" content="Kashyap Ajudiya, Software Engineer, .NET Core, Angular, Azure, Full Stack Developer, Portfolio, C#, REST APIs" />
+    <!-- Primary SEO -->
+    <title>Kashyap Ajudiya | Software Engineer Portfolio</title>
+    <meta name="description" content="Kashyap Ajudiya is a Software Engineer in Ahmedabad, India, building .NET Core, Angular and Azure systems. View projects, experience and contact details." />
+    <meta name="keywords" content="Kashyap Ajudiya, Kashyap Ajudiya Software Engineer, Kashyap Ajudiya Portfolio, .NET Core, Angular, Azure, Full Stack Developer, Ahmedabad" />
     <meta name="author" content="Kashyap Ajudiya" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <link rel="canonical" href="https://kashyapajudiya.vercel.app/" />
     <meta name="google-site-verification" content="HtTBfzUSet2glTPapR5kYV97JaQhlNKcbD1sn10cd_I" />
 
     <!-- Open Graph -->
-    <meta property="og:title"       content="Kashyap Ajudiya | Software Engineer" />
-    <meta property="og:description" content="Building scalable .NET full-stack applications with Angular, REST APIs, and Azure." />
-    <meta property="og:type"        content="website" />
-    <meta property="og:url"         content="https://kashyapajudiya.vercel.app/" />
+    <meta property="og:type"         content="profile" />
+    <meta property="og:site_name"    content="Kashyap Ajudiya" />
+    <meta property="og:locale"       content="en_US" />
+    <meta property="og:url"          content="https://kashyapajudiya.vercel.app/" />
+    <meta property="og:title"        content="Kashyap Ajudiya | Software Engineer Portfolio" />
+    <meta property="og:description"  content="Software Engineer in Ahmedabad building workflow engines, multi-tenant case management and event-driven systems with .NET Core, Angular and Azure." />
+    <meta property="og:image"        content="https://kashyapajudiya.vercel.app/og-image.png" />
+    <meta property="og:image:width"  content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type"   content="image/png" />
+    <meta property="og:image:alt"    content="Kashyap Ajudiya, Software Engineer in Ahmedabad, India" />
+    <meta property="profile:first_name" content="Kashyap" />
+    <meta property="profile:last_name"  content="Ajudiya" />
+    <meta property="profile:username"   content="Kashyap3003" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card"        content="summary_large_image" />
-    <meta name="twitter:title"       content="Kashyap Ajudiya | Software Engineer" />
-    <meta name="twitter:description" content="Building scalable .NET full-stack applications with Angular, REST APIs, and Azure." />
+    <meta name="twitter:title"       content="Kashyap Ajudiya | Software Engineer Portfolio" />
+    <meta name="twitter:description" content="Software Engineer in Ahmedabad building workflow engines, multi-tenant case management and event-driven systems with .NET Core, Angular and Azure." />
+    <meta name="twitter:image"       content="https://kashyapajudiya.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt"   content="Kashyap Ajudiya, Software Engineer in Ahmedabad, India" />
 
-    <title>Kashyap Ajudiya | Software Engineer</title>
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Theme color -->
     <meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f6f1e8" media="(prefers-color-scheme: light)" />
+
+    <!-- Apply the saved or system theme before first paint -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', dark);
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,9 +67,84 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Structured data: WebSite, ProfilePage and Person -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://kashyapajudiya.vercel.app/#website",
+            "url": "https://kashyapajudiya.vercel.app/",
+            "name": "Kashyap Ajudiya",
+            "alternateName": "Kashyap Ajudiya Portfolio",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://kashyapajudiya.vercel.app/#profilepage",
+            "url": "https://kashyapajudiya.vercel.app/",
+            "name": "Kashyap Ajudiya | Software Engineer Portfolio",
+            "isPartOf": { "@id": "https://kashyapajudiya.vercel.app/#website" },
+            "mainEntity": { "@id": "https://kashyapajudiya.vercel.app/#person" },
+            "dateModified": "2026-11-30",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://kashyapajudiya.vercel.app/#person",
+            "name": "Kashyap Ajudiya",
+            "givenName": "Kashyap",
+            "familyName": "Ajudiya",
+            "jobTitle": "Software Engineer",
+            "description": "Software Engineer specializing in .NET full stack development, building workflow engines, multi-tenant case management and event-driven systems with .NET Core, Angular and Azure.",
+            "url": "https://kashyapajudiya.vercel.app/",
+            "image": "https://kashyapajudiya.vercel.app/avatar.jpg",
+            "email": "mailto:kashyapajudiya11@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Ahmedabad",
+              "addressRegion": "Gujarat",
+              "addressCountry": "IN"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Outamation Technologies Pvt. Ltd."
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Dharmsinh Desai University",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Nadiad",
+                "addressRegion": "Gujarat",
+                "addressCountry": "IN"
+              }
+            },
+            "hasCredential": {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Microsoft Certified: Azure Fundamentals (AZ-900)",
+              "credentialCategory": "certification",
+              "recognizedBy": { "@type": "Organization", "name": "Microsoft" }
+            },
+            "knowsAbout": [
+              ".NET Core", "ASP.NET Core", "C#", "Angular", "REST APIs",
+              "Microsoft Azure", "Azure Service Bus", "Azure Functions",
+              "SQL Server", "Entity Framework Core", "Docker",
+              "Event-driven architecture", "Multi-tenant architecture", "Workflow management"
+            ],
+            "sameAs": [
+              "https://github.com/Kashyap3003",
+              "https://www.linkedin.com/in/kashyapajudiya/"
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
